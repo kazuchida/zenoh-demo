@@ -1,0 +1,9 @@
+services:
+  zenoh-router:
+    image: eclipse/zenoh:latest
+    container_name: zenoh-router
+    restart: always
+    ports:
+      - "7447:7447/tcp"  # Zenohプロトコル
+      - "8000:8000/tcp"  # REST API (監視用)
+    command: ["--rest-http-port", "8000"]

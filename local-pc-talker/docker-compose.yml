@@ -1,0 +1,22 @@
+services:
+  # Zenoh Bridge
+  zenoh-bridge:
+    image: eclipse/zenoh-bridge-ros2dds:latest
+    container_name: zenoh-bridge
+    volumes:
+      - ./config/bridge.json5:/config/bridge.json5
+    command: ["-c", "/config/bridge.json5"]
+    network_mode: "host" # ROS2ノードと通信するためにhostモードを推奨
+    restart: always
+
+  # ROS2 Demo Node (PC Aではtalker、PC Bではlistenerに書き換え)
+  ros2-node:
+    image: ros:humble-ros-base # もしくは好きなOS
+    container_name: ros2-node
+    network_mode: "host"
+    environment:
+      - "ROS_DOMAIN_ID=0"
+    # PC A用 (Talker)
+    # command: ros2 run demo_nodes_cpp talker
+    # PC B用 (Listener) にする場合は以下をコメントアウト解除
+    command: ros2 run demo_nodes_py listener
