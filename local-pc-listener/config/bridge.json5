@@ -1,9 +1,15 @@
 {
   mode: "client",
+  
   connect: {
-    // <AWS_PUBLIC_IP> を実際のEC2のIPに書き換えてください
-    endpoints: ["tcp/<AWS_PUBLIC_IP>:7447"]
+    endpoints: [
+      "tcp/43.206.101.199:7447"  // AWSのパブリックIPアドレス
+    ]
   },
-  // 監視用にローカルでもHTTPサーバーを立てる設定
-  rest: { http_port: 8000 }
+  
+  scouting: {
+    multicast: {
+      enabled: false  // インターネット越しなのでfalse
+    }
+  }
 }
